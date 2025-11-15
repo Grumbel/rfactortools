@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-22.05";
+    nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
   };
 
@@ -8,7 +8,7 @@
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
-        pythonPackages = pkgs.python310Packages;
+        pythonPackages = pkgs.python3Packages;
       in rec {
         packages = rec {
           default = rfactortools;
@@ -18,6 +18,9 @@
             version = "0.4.0";
 
             src = ./.;
+
+            pyproject = true;
+            build-system = [ pythonPackages.setuptools ];
 
             doCheck = false;
 
